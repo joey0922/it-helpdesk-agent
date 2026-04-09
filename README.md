@@ -120,7 +120,7 @@ pip install -r requirements.txt
 
 2. 模型配置。
 
-在 `config/settings.yaml` 中配置模型参数。模型调用使用 OpenAI 兼容方式接入，通过 `base_url`、`api_key` 和 `model` 参数访问后端模型服务，可对接 GPT、Qwen 以及其他提供 OpenAI-compatible API 的模型网关。
+在 `config/settings.yaml` 中配置模型参数。模型调用使用 OpenAI 兼容方式接入，使用前需要先设置 `base_url`、`api_key` 和 `model` 参数访问 GPT、Qwen 以及其他提供 OpenAI-compatible API 的模型网关。
 
 如果 `api_key` 留空，系统会使用本地确定性回复，但仍会保留 LangGraph、会话状态、工具调用与流式展示。
 
