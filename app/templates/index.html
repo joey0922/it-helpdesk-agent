@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/app.css?v={{ static_version }}">
+</head>
+<body>
+    <div class="shell">
+        <aside class="sidebar">
+            <div>
+                <p class="eyebrow">Local IT Support Agent</p>
+                <h1>{{ title }}</h1>
+                <p class="subtitle">面向企业员工的 IT 问题自助诊断解决助手</p>
+            </div>
+
+            <div class="user-section">
+                <label for="userId">Employee ID</label>
+                <input id="userId" value="{{ default_user }}">
+                <p class="hint">示例用户：u1001、u1002、u1003</p>
+            </div>
+
+            <div class="sessions-section">
+                <div class="sessions-header">
+                    <span class="sessions-label">会话记录</span>
+                    <button type="button" id="newSessionBtn" class="new-session-btn">+ 新会话</button>
+                </div>
+                <div id="sessionList" class="session-list"></div>
+            </div>
+
+
+        </aside>
+
+        <main class="chat-stage">
+
+            <section id="messages" class="messages"></section>
+
+            <form id="chatForm" class="composer">
+                <textarea id="messageInput" placeholder="请输入您遇到的问题，按 Enter 发送，按 Shift+Enter 换行"></textarea>
+                <button type="submit">发送</button>
+            </form>
+        </main>
+    </div>
+
+    <script src="/static/app.js?v={{ static_version }}"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+user_id,name,department,role,location,device,access_profile
+u1001,Avery Chen,Sales,Account Executive,Chicago,Windows 11 managed laptop,standard-sales
+u1002,Riley Morgan,Engineering,Data Engineer,Austin,macOS managed laptop,data-platform
+u1003,Jordan Lee,Finance,FP&A Analyst,Remote,Windows 11 managed laptop,finance-standard

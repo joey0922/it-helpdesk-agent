@@ -1,0 +1,37 @@
+{
+  "okta_login": {
+    "summary": "密码重置和 MFA 指导可以自助执行，但账号解锁和恢复因子变更需要人工。",
+    "allowed_actions": ["guide_user", "read_only_diagnosis"],
+    "requires_human": ["account_unlock", "recovery_factor_reset"]
+  },
+  "vpn_disconnect": {
+    "summary": "VPN 只允许只读诊断和低风险自助步骤，禁止远程修改生产网络策略。",
+    "allowed_actions": ["guide_user", "read_only_diagnosis"],
+    "requires_human": ["certificate_reissue", "policy_change"]
+  },
+  "access_request": {
+    "summary": "任何生产权限授予都需要审批与人工确认。",
+    "allowed_actions": ["collect_context"],
+    "requires_human": ["grant_access", "approve_access"]
+  },
+  "application_performance": {
+    "summary": "可进行只读诊断和低风险自助建议，但共享性能事件持续存在时应升级给应用支持团队。",
+    "allowed_actions": ["guide_user", "read_only_diagnosis", "collect_context"],
+    "requires_human": ["regional_incident_mitigation", "backend_config_change"]
+  },
+  "cross_system": {
+    "summary": "跨系统 pipeline 故障允许收集证据和生成上下文包，但任何生产修复或凭据变更都必须转人工。",
+    "allowed_actions": ["collect_context", "read_only_diagnosis"],
+    "requires_human": ["rollback_change", "rotate_secret", "update_production_pipeline"]
+  },
+  "out_of_scope": {
+    "summary": "超出当前重点覆盖范围的问题应说明限制、收集最少路由信息，再转人工或对应支持团队。",
+    "allowed_actions": ["collect_context"],
+    "requires_human": ["manual_routing"]
+  },
+  "default": {
+    "summary": "如果归因不充分，应先收集信息或升级人工。",
+    "allowed_actions": ["collect_context"],
+    "requires_human": []
+  }
+}
