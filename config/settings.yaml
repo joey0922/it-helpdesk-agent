@@ -7,7 +7,7 @@ model:
   provider: openai-compatible
   # model: qwen3.6-plus
   model: qwen-plus-2025-07-28
-  api_key: sk-0d9a5399c94d4d0dad15f78ff4dfe02e
+  api_key: <api_key>
   base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
   timeout: 30
   retry: 2
